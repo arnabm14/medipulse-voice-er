@@ -39,17 +39,16 @@ const RED_FLAG_RULES = [
   {
     id: "cardiac_acs",
     label: "Possible Acute Cardiac Event",
-    re: /\b(chest pain|chest tightness|crushing chest|left arm pain|jaw pain|seene mein dard|buker byatha|dolor de pecho)\b/i,
-    secondaryRe: /\b(sweat|sweating|pasina|short of breath|breathless|nausea|dizzy|radiat|arm|jaw)\b/i,
+    re: /(?:chest\s+(?:pain|tightness|pressure|heaviness)|crushing\s+chest|left\s+arm\s+pain|jaw\s+pain|(?:seene|sine|chhati|chati)\s+mein\s+(?:\w+\s+){0,3}(?:dard|jakdan|bhari|pain)|(?:सीने|छाती)\s*में.{0,20}(?:दर्द|जकड़न)|buke\s*(?:\w+\s+){0,3}(?:byatha|betha|chap)|বুকে.{0,20}(?:ব্যথা|চাপ)|dolor\s+(?:en\s+el\s+|de\s+)pecho|opresion\s+en\s+el\s+pecho)/i,
     actionEn: "Stop routine lab review right now. Call 108 or 112 in India, or 911 in the US, for emergency ambulance evaluation immediately. Have the person sit or lie down calmly, do not let them drive themselves, and keep the front door unlocked for paramedics.",
-    actionHi: "Abhi routine report chhod dijiye. Turant 108 ya 112 par ambulance call kijiye. Mareez ko aaram se bitha dijiye, unhe khud drive mat karne dijiye, aur darwaza khula rakhiye.",
+    actionHi: "Abhi routine report chhod dijiye. Turant 108 ya 112 par ambulance call kijiye (ya US mein 911). Mareez ko aaram se bitha dijiye, unhe khud drive mat karne dijiye, aur darwaza khula rakhiye.",
     actionBn: "Ekhuni routine report chhere din. Turant 108 ba 112 e emergency ambulance call korun. Rogike shanto bhabe bosiye rakhun ebong nije drive korte deben na.",
     actionEs: "Detenga la revision de rutina ahora mismo. Llame al 911 de inmediato para una ambulancia. Siente a la persona en reposo y no permita que conduzca.",
   },
   {
     id: "stroke_fast",
     label: "Possible Stroke Warning (FAST)",
-    re: /\b(face droop|facial droop|slurred speech|one side weak|arm weakness|sudden confusion|sudden vision loss|stroke|lakwa|muh tedha)\b/i,
+    re: /(?:face\s+droop|facial\s+droop|slurred\s+speech|one\s+side\s+weak|arm\s+weakness|sudden\s+confusion|sudden\s+vision\s+loss|\bstroke\b|\blakwa\b|muh\s+tedha|chehra\s+tedha|bolne\s+mein\s+ladkhad|लकवा|मुंह\s*टेढ़ा|মুখ\s*বেঁকে|habla\s+arrastrada|cara\s+caida|derrame\s+cerebral)/i,
     actionEn: "These can be time-critical stroke warning signs. Call 108 or 112 in India, or 911 in the US, immediately and note the exact time symptoms started so the emergency team can act within the treatment window.",
     actionHi: "Yeh stroke ke gambhir sanket ho sakte hain. Turant 108 ya 112 par call kijiye aur lakshan shuru hone ka sahi samay note kar lijiye.",
     actionBn: "Egulo stroke-er joruri lokkhon hote pare. Turant 108 ba 112 e call korun ebong lokkhon shuru howar shothik somoy note korun.",
@@ -58,7 +57,7 @@ const RED_FLAG_RULES = [
   {
     id: "respiratory_distress",
     label: "Severe Breathing Distress / Low Oxygen",
-    re: /\b(can'?t breathe|cannot breathe|gasping|blue lips|turning blue|saans nahi|shwas kosto|no puedo respirar|spo2\s*(?:is\s*)?(?:8\d|7\d|90|91))\b/i,
+    re: /(?:can'?t\s+breathe|cannot\s+breathe|hard\s+to\s+breathe|gasping|blue\s+lips|turning\s+blue|saans\s+(?:lene\s+mein\s+(?:takleef|dikkat|pareshani)|nahi\s+aa|phool\s+rahi|ruk\s+rahi)|dum\s+ghut|सांस\s*(?:लेने\s*में\s*तकलीफ|नहीं\s*आ|फूल\s*रही)|shwas\s*(?:nite\s*)?(?:kosto|koshto|atke)|শ্বাস\s*(?:কষ্ট|নিতে\s*কষ্ট)|no\s+puedo\s+respirar|falta\s+de\s+aire|dificultad\s+para\s+respirar|spo2\s*(?:is\s*)?(?:8\d|7\d|90|91)\b)/i,
     actionEn: "Difficulty breathing or low oxygen below 92 percent needs immediate emergency care. Call 108 or 112 in India, or 911 in the US, right now and keep the person sitting upright.",
     actionHi: "Saans lene mein takleef ya 92 percent se kam oxygen ke liye turant 108 ya 112 par emergency call kijiye aur mareez ko seedha bitha kar rakhiye.",
     actionBn: "Shwas nite kosto ba oxygen 92 percent er niche thakle turant 108 ba 112 e call korun ebong rogike soja bosiye rakhun.",
@@ -67,7 +66,7 @@ const RED_FLAG_RULES = [
   {
     id: "anaphylaxis_bleeding",
     label: "Severe Allergic Swelling / Uncontrolled Bleeding",
-    re: /\b(throat swelling|tongue swelling|anaphylaxis|severe bleeding|won'?t stop bleeding|unconscious|fainted and not waking|behosh)\b/i,
+    re: /(?:throat\s+swelling|tongue\s+swelling|anaphylaxis|severe\s+bleeding|won'?t\s+stop\s+bleeding|unconscious|fainted\s+and\s+not\s+waking|\bbehosh\b|gala\s+sooj|khoon\s+nahi\s+ruk|बेहोश|অজ্ঞান|রক্তপাত|inconsciente|sangrado\s+severo)/i,
     actionEn: "This sounds like an immediate life-threatening emergency. Call 108 or 112 in India, or 911 in the US, right now. If an epinephrine auto-injector was prescribed for severe allergies, follow the emergency instructions on it while waiting for help.",
     actionHi: "Yeh turant emergency sthiti hai. Abhi 108 ya 112 par call kijiye aur mareez ko akele mat chhodiye.",
     actionBn: "Eti ekti joruri emergency obostha. Ekhuni 108 ba 112 e call korun ebong rogike eka chharben na.",
@@ -77,13 +76,13 @@ const RED_FLAG_RULES = [
 
 export function detectLanguageSwitch(text, currentLang = "en-IN") {
   const s = String(text || "");
-  if (/\b(hindi|hinglish|हिंदी|हिन्दी|hindi mein|hindi me)\b/i.test(s) || /[\u0900-\u097F]/.test(s)) {
+  if (/\b(hindi|hinglish|hindi mein|hindi me|mujhe|mera|meri|seene|chhati|saans|takleef|dard|behosh)\b/i.test(s) || /[\u0900-\u097F]/.test(s)) {
     return "hi-IN";
   }
-  if (/\b(bengali|bangla|বাংলা|banglay)\b/i.test(s) || /[\u0980-\u09FF]/.test(s)) {
+  if (/\b(bengali|bangla|banglay|buke|byatha|betha|shwas|kosto|amar|daktar)\b/i.test(s) || /[\u0980-\u09FF]/.test(s)) {
     return "bn-IN";
   }
-  if (/\b(spanish|espanol|español|en espanol)\b/i.test(s)) {
+  if (/\b(spanish|espanol|español|en espanol|dolor|pecho|respirar|emergencia|ayuda)\b/i.test(s)) {
     return "es-US";
   }
   if (/\b(english|in english|switch to english)\b/i.test(s)) {
@@ -96,7 +95,7 @@ export function extractBiomarkers(text) {
   const s = String(text || "");
   const found = [];
 
-  const hba1c = s.match(/hba1c\s*(?:is|of|=|:)?\s*(\d{1,2}(?:\.\d{1,2})?)\s*%?/i);
+  const hba1c = s.match(/hba1c[^\d]{0,35}(\d{1,2}(?:\.\d{1,2})?)\s*(?:%|percent|pratishat)?/i);
   if (hba1c) {
     const val = parseFloat(hba1c[1]);
     let status = "normal";
@@ -118,7 +117,7 @@ export function extractBiomarkers(text) {
     found.push({ marker: "HbA1c", value: `${val}%`, numeric: val, status, severity, note });
   }
 
-  const hb = s.match(/\b(?:hemoglobin|haemoglobin|hb)\s*(?:is|of|=|:)?\s*(\d{1,2}(?:\.\d{1,2})?)/i);
+  const hb = s.match(/\b(?:hemoglobin|haemoglobin|hb)\b[^\d]{0,30}(\d{1,2}(?:\.\d{1,2})?)/i);
   if (hb) {
     const val = parseFloat(hb[1]);
     let status = "normal";
@@ -136,7 +135,7 @@ export function extractBiomarkers(text) {
     found.push({ marker: "Hemoglobin", value: `${val} g/dL`, numeric: val, status, severity, note });
   }
 
-  const tsh = s.match(/\btsh\s*(?:is|of|=|:)?\s*(\d{1,3}(?:\.\d{1,2})?)/i);
+  const tsh = s.match(/\btsh\b[^\d]{0,30}(\d{1,3}(?:\.\d{1,2})?)/i);
   if (tsh) {
     const val = parseFloat(tsh[1]);
     let status = "normal";
@@ -158,7 +157,7 @@ export function extractBiomarkers(text) {
     found.push({ marker: "TSH", value: `${val} mIU/L`, numeric: val, status, severity, note });
   }
 
-  const ldl = s.match(/\bldl\s*(?:cholesterol)?\s*(?:is|of|=|:)?\s*(\d{2,3})/i);
+  const ldl = s.match(/\bldl\b[^\d]{0,30}(\d{2,3})/i);
   if (ldl) {
     const val = parseInt(ldl[1], 10);
     let status = "optimal";
@@ -176,7 +175,7 @@ export function extractBiomarkers(text) {
     found.push({ marker: "LDL Cholesterol", value: `${val} mg/dL`, numeric: val, status, severity, note });
   }
 
-  const k = s.match(/\b(?:potassium|serum k)\s*(?:is|of|=|:)?\s*(\d(?:\.\d{1,2})?)/i);
+  const k = s.match(/\b(?:potassium|serum k)\b[^\d]{0,25}(\d(?:\.\d{1,2})?)/i);
   if (k) {
     const val = parseFloat(k[1]);
     let status = "normal";

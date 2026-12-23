@@ -56,7 +56,7 @@ async function generateSpokenReplyGemini(env, session, userText, triageResult) {
 STRICT VOICE & SAFETY RULES:
 - Respond in ${langMeta.label} (${langMeta.code}).
 - Keep every spoken reply to 2 to 3 crisp, warm sentences (under 55 words) suitable for phone TTS.
-- Plain spoken sentences ONLY: zero markdown, zero bullet points, zero asterisks, zero em dashes.
+- Plain spoken sentences ONLY: zero markdown, zero bullet points, zero asterisks, zero em dashes. Write lab numbers as clear digits like 8.4 percent instead of awkward phonetic spellings.
 - NEVER diagnose a disease and NEVER prescribe or change medication doses.
 - Ground lab explanations strictly in this deterministic clinical check: ${JSON.stringify({
     triageLevel: session.triageLevel,

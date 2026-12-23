@@ -50,4 +50,31 @@ test("extractBiomarkers parses multiple lab values accurately", () => {
   assert.equal(found.length, 3);
   assert.equal(found.find((x) => x.marker === "LDL Cholesterol").severity, "urgent");
   assert.equal(found.find((x) => x.marker === "TSH").severity, "urgent");
+
+  const phrased = extractBiomarkers("My HbA1c lab report shows 8.4 percent. What does that mean?");
+  assert.equal(phrased.length, 1);
+  assert.equal(phrased[0].marker, "HbA1c");
+  assert.equal(phrased[0].value, "8.4%");
+});
+
+test("multilingual red-flag cardiac and breathing symptoms trigger deterministic override in Hindi, Bengali, and Spanish", () => {
+  const hi = createCallSession("CA-HI");
+  const rHi = evaluateClinicalTurn(hi, "Mujhe seene mein tez dard ho raha hai aur saans lene mein takleef hai");
+  assert.equal(rHi.deterministicOverride, true);
+  assert.equal(rHi.triageLevel, "EMERGENCY_RED_FLAG");
+  assert.equal(rHi.language, "hi-IN");
+  assert.ok(rHi.spokenReply.includes("108"));
+
+  const bn = createCallSession("CA-BN");
+  const rBn = evaluateClinicalTurn(bn, "Amar buke khub betha ebong shwas nite kosto hochhe");
+  assert.equal(rBn.deterministicOverride, true);
+  assert.equal(rBn.triageLevel, "EMERGENCY_RED_FLAG");
+  assert.equal(rBn.language, "bn-IN");
+
+  const es = createCallSession("CA-ES");
+  const rEs = evaluateClinicalTurn(es, "Tengo dolor en el pecho y no puedo respirar bien");
+  assert.equal(rEs.deterministicOverride, true);
+  assert.equal(rEs.triageLevel, "EMERGENCY_RED_FLAG");
+  assert.equal(rEs.language, "es-US");
+  assert.ok(rEs.spokenReply.includes("911"));
 });
