@@ -1,0 +1,8 @@
+name = "medipulse-voice-api"
+main = "src/index.mjs"
+compatibility_date = "2026-12-17"
+
+[vars]
+PUBLIC_SITE_URL = "https://medipulse-voice.pages.dev"
+PUBLIC_WS_HOST = "medipulse-voice-api.arnavm014.workers.dev"
+DEFAULT_LOCALE = "en-IN"

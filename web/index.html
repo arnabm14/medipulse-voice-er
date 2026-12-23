@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediPulse Voice ER - Twilio ConversationRelay Triage Agent</title>
+  <meta name="description" content="Real-time multilingual voice symptom triage and lab-report explainer built on Twilio ConversationRelay, Cloudflare Workers WebSockets, and Gemini 2.5 Flash.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">ER</span>
+        <span>MediPulse Voice ER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#live-console">Live Voice Console</a>
+        <a href="#wire-inspector">Wire Protocol</a>
+        <a href="#twilio-setup">Twilio TwiML Webhook</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <section class="panel">
+      <h1>Multilingual Emergency &amp; Lab Voice Triage</h1>
+      <p class="lede">
+        Real-time Twilio voice triage with deterministic red-flag barge-in and live ER SBAR handoff.
+      </p>
+      <div class="meta-strip">
+        <span class="pill" id="health-pill">Checking Worker...</span>
+        <span class="pill">Twilio ConversationRelay WS</span>
+        <span class="pill">EN / HI / BN / ES Live Switch</span>
+        <span class="pill" id="latency-pill">Last Turn: ready</span>
+      </div>
+    </section>
+
+    <section class="grid-two" id="live-console">
+      <div class="panel">
+        <h2>Live ConversationRelay Call Console</h2>
+        <div class="btn-row">
+          <button type="button" id="connect-btn" class="btn btn-primary">Start Live Call</button>
+          <button type="button" id="mic-btn" class="btn btn-outline">Speak (Mic)</button>
+          <button type="button" id="interrupt-btn" class="btn btn-er">Barge-In Interrupt</button>
+          <button type="button" id="hangup-btn" class="btn btn-outline">End Call</button>
+          <label><input type="checkbox" id="tts-toggle" checked> Spoken Audio</label>
+        </div>
+
+        <div id="call-status" class="call-status" role="status">Click Start Live Call or any 1-click judge scenario below.</div>
+
+        <div id="transcript-box" class="transcript-box" aria-live="polite">
+          <div class="bubble system">Educational triage only - not a medical diagnosis or prescription. Deterministic red-flag guardrails always override LLM generation on chest pain, stroke FAST, severe dyspnea, or critical lab panic values.</div>
+        </div>
+
+        <form id="prompt-form" class="prompt-form">
+          <input id="prompt-input" type="text" placeholder="Say or type: Hindi mein samjhaiye, HbA1c 8.4%..." aria-label="Caller voice utterance">
+          <button type="submit" class="btn btn-primary">Send Utterance</button>
+        </form>
+
+        <h3>1-Click Judge Demo Scenarios</h3>
+        <div class="btn-row">
+          <button type="button" id="scenario-bargein" class="btn btn-outline">1. Chest-Pain Barge-In</button>
+          <button type="button" id="scenario-hindi" class="btn btn-outline">2. Hindi HbA1c 8.4%</button>
+          <button type="button" id="scenario-panic-hb" class="btn btn-outline">3. Panic Hb 6.4 (DTMF)</button>
+        </div>
+
+        <h3>DTMF Keypad (Twilio dtmfDetection)</h3>
+        <div class="keypad-grid">
+          <button type="button" class="dtmf-btn" data-dtmf="1">1 - HbA1c</button>
+          <button type="button" class="dtmf-btn" data-dtmf="2">2 - Heart/LDL</button>
+          <button type="button" class="dtmf-btn" data-dtmf="3">3 - CBC/Hb</button>
+          <button type="button" class="dtmf-btn" data-dtmf="4">4 - Thyroid</button>
+          <button type="button" class="dtmf-btn" data-dtmf="9">9 - Switch Lang</button>
+          <button type="button" class="dtmf-btn" data-dtmf="0">0 - Emergency</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Live ER SBAR Handoff Card</h2>
+        <span id="triage-badge" class="triage-badge">Routine Clinic</span>
+        <dl class="sbar-dl">
+          <dt>Call Session</dt>
+          <dd id="sbar-callsid">Waiting for live call...</dd>
+          <dt>Situation (Latest Caller Statement)</dt>
+          <dd id="sbar-situation">No utterance yet.</dd>
+          <dt>Background (Extracted Biomarkers)</dt>
+          <dd id="sbar-background">No lab values reported yet.</dd>
+          <dt>Assessment (Deterministic Red-Flag Guard)</dt>
+          <dd id="sbar-assessment">No immediate emergency red flags detected.</dd>
+          <dt>Recommendation</dt>
+          <dd id="sbar-recommendation">Routine outpatient doctor review with printed lab report.</dd>
+        </dl>
+        <button type="button" id="copy-sbar-btn" class="btn btn-outline">Copy ER SBAR</button>
+      </div>
+    </section>
+
+    <section class="panel" id="wire-inspector">
+      <h2>Live Twilio ConversationRelay Wire Inspector</h2>
+      <p class="lede">Exact JSON frames exchanged over WebSocket (`setup`, `prompt`, `interrupt`, `dtmf` inbound; streaming `text` tokens and `language` switches outbound).</p>
+      <pre id="wire-log" class="wire-log">Waiting for WebSocket frames...</pre>
+    </section>
+
+    <section class="panel" id="twilio-setup">
+      <h2>Connect Any Twilio Phone Number in 30 Seconds</h2>
+      <p class="lede">Point any Twilio Voice Phone Number webhook (HTTP POST) to the live TwiML endpoint below to answer real PSTN phone calls via Twilio ConversationRelay.</p>
+      <code class="code-line">TwiML Webhook (POST): https://medipulse-voice-api.arnavm014.workers.dev/twiml</code>
+      <code class="code-line">ConversationRelay WebSocket: wss://medipulse-voice-api.arnavm014.workers.dev/ws</code>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      MediPulse Voice ER | Built for the Twilio Voice AI Hackathon | Educational triage only, never a medical diagnosis.
+    </div>
+  </footer>
+</body>
+</html>
